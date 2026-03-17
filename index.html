@@ -1,1 +1,914 @@
-<h1>기깔난 랜딩페이지</h1>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>악플지도 | 검증된 불만 리뷰 지도</title>
+  <meta name="description" content="방문 인증과 AI 필터링을 거친 검증된 불만 리뷰 지도 서비스, 악플지도" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.12);
+      --line: rgba(255,255,255,0.14);
+      --text: #f6f8ff;
+      --muted: #b8c0e0;
+      --primary: #5b8cff;
+      --primary-2: #7b61ff;
+      --accent: #34d399;
+      --warning: #ffb347;
+      --danger: #ff6b81;
+      --shadow: 0 24px 60px rgba(0,0,0,0.35);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(123,97,255,0.28), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(91,140,255,0.25), transparent 24%),
+        radial-gradient(circle at 50% 80%, rgba(52,211,153,0.12), transparent 18%),
+        linear-gradient(180deg, #09101f 0%, #0c1124 40%, #0b1020 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(11,16,32,0.58);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--danger), var(--primary-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(123,97,255,0.35);
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(91,140,255,0.28);
+    }
+
+    .hero {
+      padding: 72px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: #d8def9;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -0.055em;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #fff 0%, #b8cbff 50%, #95ffe0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 22px;
+      border-radius: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border: 1px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 18px 40px rgba(91,140,255,0.28);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+
+    .hero-note {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+      color: #d6defe;
+      font-size: 0.95rem;
+    }
+
+    .hero-note span::before {
+      content: "✓";
+      color: var(--accent);
+      margin-right: 8px;
+      font-weight: 700;
+    }
+
+    .phone-wrap {
+      position: relative;
+      padding: 16px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+    }
+
+    .phone-glow {
+      position: absolute;
+      inset: auto 12% -40px 12%;
+      height: 120px;
+      background: radial-gradient(circle, rgba(91,140,255,0.38), transparent 68%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .phone {
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f7f9ff 0%, #ecf1ff 100%);
+      color: #1b2440;
+      min-height: 700px;
+      position: relative;
+    }
+
+    .statusbar {
+      padding: 16px 18px 10px;
+      display: flex;
+      justify-content: space-between;
+      color: #55607f;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .search-pill {
+      margin: 0 16px;
+      height: 42px;
+      background: #ffffff;
+      border-radius: 999px;
+      border: 1px solid #dce4ff;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .app-content { padding: 18px 16px 24px; }
+
+    .title-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 36px rgba(62, 81, 138, 0.08);
+    }
+
+    .title-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .title-card p {
+      margin: 0;
+      color: #7d89a8;
+      font-size: 0.92rem;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      background: #f8faff;
+      border: 1.5px solid #dde6ff;
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #42506f;
+    }
+
+    .chip.selected {
+      background: #eef4ff;
+      border-color: #5b8cff;
+      color: #2454c8;
+      box-shadow: 0 8px 18px rgba(91,140,255,0.18);
+    }
+
+    .list-card {
+      margin-top: 14px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 36px rgba(62, 81, 138, 0.08);
+    }
+
+    .list-item {
+      border: 1.5px solid #dfe6fb;
+      border-radius: 16px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      font-weight: 700;
+      color: #3f4d6f;
+      margin-top: 10px;
+      background: #fbfcff;
+    }
+
+    .list-item.selected {
+      background: #eef4ff;
+      border-color: #5b8cff;
+      color: #2454c8;
+    }
+
+    .next-btn {
+      position: absolute;
+      right: 16px;
+      bottom: 22px;
+      background: linear-gradient(135deg, var(--primary), #1c7dff);
+      color: white;
+      border-radius: 14px;
+      min-width: 84px;
+      min-height: 46px;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(91,140,255,0.28);
+    }
+
+    section { padding: 44px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .section-head .kicker {
+      display: inline-block;
+      font-size: 0.88rem;
+      color: #b1bcdf;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.045em;
+      line-height: 1.12;
+    }
+
+    .section-head p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.06));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(91,140,255,0.18), rgba(123,97,255,0.18));
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      letter-spacing: -0.03em;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin: 10px 0 0;
+    }
+
+    .feature-large {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .process {
+      counter-reset: step;
+      display: grid;
+      gap: 16px;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .step {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 14px 28px rgba(91,140,255,0.25);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e6ebff;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+      box-shadow: var(--shadow);
+    }
+
+    .pricing-card.highlight {
+      border-color: rgba(91,140,255,0.5);
+      background: linear-gradient(180deg, rgba(91,140,255,0.18), rgba(123,97,255,0.10));
+      transform: translateY(-6px);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(52,211,153,0.16);
+      color: #baffea;
+      border: 1px solid rgba(52,211,153,0.25);
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .price-title {
+      margin: 0;
+      font-size: 1.32rem;
+      letter-spacing: -0.03em;
+    }
+
+    .price-desc {
+      margin: 10px 0 16px;
+      color: var(--muted);
+      min-height: 48px;
+    }
+
+    .price-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stat {
+      padding: 26px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: -0.06em;
+      margin-bottom: 6px;
+    }
+
+    .cta {
+      padding: 36px 0 84px;
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      padding: 40px;
+      background:
+        radial-gradient(circle at top right, rgba(123,97,255,0.42), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(52,211,153,0.18), transparent 28%),
+        linear-gradient(135deg, rgba(91,140,255,0.18), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.05em;
+      line-height: 1.08;
+    }
+
+    .cta-box p {
+      margin: 14px 0 0;
+      font-size: 1.04rem;
+      color: #d7defb;
+      max-width: 760px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      color: #c0c9e8;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      padding: 30px 0 50px;
+      color: #9ba7cb;
+      font-size: 0.94rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 22px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .feature-large,
+      .pricing-grid,
+      .grid-3,
+      .grid-2,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .phone { min-height: 640px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 42px; }
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .cta-box { padding: 28px; }
+      .card, .pricing-card, .stat { padding: 20px; }
+      .chips { grid-template-columns: repeat(2, 1fr); }
+      .phone { min-height: 600px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">💬</span>
+        <span>악플지도</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#problem">문제 정의</a>
+        <a href="#solution">핵심 기능</a>
+        <a href="#business">수익 모델</a>
+        <a href="#kpi">목표</a>
+      </nav>
+      <a href="#notify" class="nav-cta">출시 알림 신청</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">📍 검증된 불만 리뷰 지도 서비스</div>
+          <h1>
+            감정적인 악플이 아니라,<br />
+            <span class="accent">검증된 불만 정보</span>를 모으는 지도.
+          </h1>
+          <p>
+            악플지도는 방문 인증, 본인 인증, AI 필터링을 통해 무지성 비방을 줄이고,
+            실제 이용자가 겪은 불편을 구조화해 보여주는 리뷰 서비스입니다.
+            사용자에게는 더 신뢰할 수 있는 판단 기준을, 사업자에게는 더 빠른 문제 파악과 개선 기회를 제공합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#notify">출시 알림 신청하기</a>
+            <a class="btn btn-secondary" href="#solution">핵심 기능 보기</a>
+          </div>
+          <div class="hero-note">
+            <span>방문 인증 기반 리뷰</span>
+            <span>LLM 필터링 게시</span>
+            <span>카테고리별 불만 분석</span>
+          </div>
+        </div>
+
+        <div class="phone-wrap" aria-label="악플지도 앱 미리보기">
+          <div class="phone-glow"></div>
+          <div class="phone">
+            <div class="statusbar">
+              <span>9:41</span>
+              <span>◔◔◔</span>
+            </div>
+            <div class="search-pill"></div>
+            <div class="app-content">
+              <div class="title-card">
+                <h3>디지털 하나로에 불만족했어요</h3>
+                <p>대표 1개 필수, 추가 선택 가능</p>
+                <div class="chips">
+                  <div class="chip">퀄리티</div>
+                  <div class="chip">위생</div>
+                  <div class="chip selected">서비스</div>
+                  <div class="chip">가격</div>
+                </div>
+              </div>
+              <div class="list-card">
+                <h3 style="margin:0 0 6px; font-size:1rem; letter-spacing:-0.03em;">어떤 점이 불만이었나요?</h3>
+                <p style="margin:0; color:#7d89a8; font-size:0.9rem;">대표 세부 사유를 먼저 골라주세요</p>
+                <div class="list-item selected">😡 직원이 불친절해요</div>
+                <div class="list-item">😕 직원이 응대를 안해요</div>
+                <div class="list-item selected">😠 직원이 차별적으로 대해요</div>
+              </div>
+            </div>
+            <div class="next-btn">다음</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Problem</div>
+          <h2>리뷰는 많지만, 믿을 수 있는 불만 정보는 부족합니다.</h2>
+          <p>
+            기존 리뷰 플랫폼은 별점 중심이라 문제의 결이 흐려지고, 익명 악성 리뷰는 실제 경험과 감정 배출을 구분하기 어렵습니다.
+            악플지도는 이 간극을 메우기 위해, 부정 경험을 더 구조화하고 더 검증된 방식으로 다룹니다.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">🌀</div>
+            <h3>무지성 악플의 범람</h3>
+            <p>익명성만 강한 환경에서는 욕설, 과장, 개인 공격이 섞여 실제 정보 가치가 빠르게 떨어집니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🧩</div>
+            <h3>불만의 구조화 부족</h3>
+            <p>서비스, 위생, 가격, 품질 같은 핵심 이유가 분리되지 않아, 이용자도 사업자도 문제를 정확히 파악하기 어렵습니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📉</div>
+            <h3>사업자 개선 연결의 부재</h3>
+            <p>부정 리뷰가 단순 공격으로 끝나면 개선 행동으로 이어지지 못합니다. 결국 모두에게 소모적입니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Solution</div>
+          <h2>악플지도는 불만을 ‘증오’가 아니라 ‘데이터’로 바꿉니다.</h2>
+          <p>
+            리뷰를 쓰는 순간부터 게시되는 과정까지, 검증·정리·분석의 흐름을 UX 안에 녹여 신뢰도 높은 불만 정보를 만듭니다.
+          </p>
+        </div>
+
+        <div class="feature-large">
+          <article class="card">
+            <div class="icon">🗺️</div>
+            <h3>악플지도 제공 정보</h3>
+            <ul>
+              <li>가게별 기본 메뉴 및 상품 정보 수집</li>
+              <li>불만 카테고리 기반 리뷰 작성 및 열람</li>
+              <li>카테고리별 필터링과 정렬로 문제 유형 탐색</li>
+              <li>공감/비공감 데이터를 통한 리뷰 신뢰도 보강</li>
+            </ul>
+            <div class="badge-row">
+              <span class="badge">서비스</span>
+              <span class="badge">위생</span>
+              <span class="badge">가격</span>
+              <span class="badge">퀄리티</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">🛡️</div>
+            <h3>무지성 악플 방지 설계</h3>
+            <ul>
+              <li>계정 생성 시 본인 인증 포함</li>
+              <li>영수증 또는 결제 내역 인증 후 리뷰 게시</li>
+              <li>LLM 필터링 후 리뷰 노출</li>
+              <li>표현 다듬기와 검토 대기 UX로 공격성 완화</li>
+            </ul>
+            <div class="badge-row">
+              <span class="badge">본인 인증</span>
+              <span class="badge">방문 인증</span>
+              <span class="badge">AI 필터링</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">How it works</div>
+          <h2>리뷰 작성부터 분석까지, 서비스 흐름이 명확합니다.</h2>
+          <p>사용자는 더 쉽게 쓰고, 플랫폼은 더 신중하게 게시하며, 사업자는 더 빠르게 대응할 수 있습니다.</p>
+        </div>
+
+        <div class="process">
+          <div class="process-item">
+            <div class="step">01</div>
+            <div>
+              <h3 style="margin:0 0 6px;">불만 카테고리 선택</h3>
+              <p>대표 카테고리 1개는 필수, 추가 카테고리는 선택 가능하게 설계해 실제 불만 경험을 더 자연스럽게 담습니다.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="step">02</div>
+            <div>
+              <h3 style="margin:0 0 6px;">방문 인증 후 게시</h3>
+              <p>초안은 바로 쓸 수 있지만, 게시 시점에는 영수증 또는 결제 내역 인증으로 신뢰도를 확보합니다.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="step">03</div>
+            <div>
+              <h3 style="margin:0 0 6px;">AI 검토 후 공개</h3>
+              <p>욕설, 비방, 명예훼손 가능 표현을 필터링하고 사실 중심 문장으로 정리해 게시 품질을 끌어올립니다.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="step">04</div>
+            <div>
+              <h3 style="margin:0 0 6px;">공감 데이터와 리포트 축적</h3>
+              <p>이용자는 공감 여부를 남기고, 사업자는 반복되는 불만 패턴을 분석 리포트와 알림으로 받아볼 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Business Model</div>
+          <h2>무료 사용자 경험과 B2B 수익 모델을 함께 설계했습니다.</h2>
+          <p>초기 유입을 위한 무료 기능과, 사업자의 문제 해결 니즈를 겨냥한 유료 상품을 동시에 운영할 수 있습니다.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <span class="tag">유입용</span>
+            <h3 class="price-title">오늘의 심사평</h3>
+            <p class="price-desc">광고 시청 후 일정 시간 동안 리뷰를 자유롭게 열람할 수 있는 사용자 보상형 기능</p>
+            <ul class="price-list">
+              <li>입장 시 광고 시청 기반</li>
+              <li>리뷰 작성 시 무료 패스 지급</li>
+              <li>초기 DAU 확보에 유리</li>
+            </ul>
+          </article>
+
+          <article class="pricing-card highlight">
+            <span class="tag">핵심 수익화</span>
+            <h3 class="price-title">심사평 분석 리포트</h3>
+            <p class="price-desc">가게에 누적된 리뷰를 요약·분석하고, 문제 유형과 경쟁사 비교까지 제공하는 자동화 대시보드</p>
+            <ul class="price-list">
+              <li>반복 불만 카테고리 분석</li>
+              <li>경쟁사 비교 인사이트</li>
+              <li>실행 우선순위 제안</li>
+            </ul>
+          </article>
+
+          <article class="pricing-card">
+            <span class="tag">운영 효율</span>
+            <h3 class="price-title">환골탈태 & 즉시 알림</h3>
+            <p class="price-desc">해결과정 인증 배지와 부정 리뷰 실시간 알림으로, 사업자의 대응 속도를 끌어올리는 운영 상품</p>
+            <ul class="price-list">
+              <li>해결과정 인증 공지 상단 배치</li>
+              <li>사장님 댓글 기본 제공</li>
+              <li>신규 부정 리뷰 즉시 알림</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kpi">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">KPI</div>
+          <h2>초기 6개월 목표는 명확합니다.</h2>
+          <p>가설 검증을 위해 사용자 유입, 리뷰 생성, 재방문이라는 세 가지 축을 우선 지표로 설정합니다.</p>
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <strong>10,000</strong>
+            <p>6개월 내 누적 이용자수 목표</p>
+          </article>
+          <article class="stat">
+            <strong>3,000</strong>
+            <p>6개월 내 누적 리뷰 개수 목표</p>
+          </article>
+          <article class="stat">
+            <strong>50%</strong>
+            <p>재방문율 목표</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="notify">
+      <div class="container">
+        <div class="cta-box">
+          <h2>출시되면 가장 먼저 알려드릴게요.</h2>
+          <p>
+            악플지도의 첫 공개 소식, 베타 오픈 일정, 초기 사용자 혜택을 받아보고 싶다면 아래 버튼을 눌러 출시 알림을 신청해 주세요.
+            버튼은 구글 폼으로 연결되며, 폼 제출 후 가장 빠르게 소식을 받아보실 수 있습니다.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://forms.gle/REPLACE_WITH_YOUR_GOOGLE_FORM" target="_blank" rel="noopener noreferrer">
+              구글 폼으로 출시 알림 신청하기
+            </a>
+            <a class="btn btn-secondary" href="#top">맨 위로 돌아가기</a>
+          </div>
+          <p class="small-note">실제 사용 시 위 버튼 링크를 운영하실 구글 폼 주소로 교체해 주세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 악플지도. 검증된 불만 정보의 기준을 다시 만듭니다.</div>
+      <div>Landing page concept for pre-launch</div>
+    </div>
+  </footer>
+</body>
+</html>
